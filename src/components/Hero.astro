@@ -1,6 +1,6 @@
 ---
 import ProductShot from "./ProductShot.astro";
-import { DOCS } from "../data/site";
+import { DOCS, VERSION } from "../data/site";
 import { t, type Lang } from "../i18n/ui";
 
 interface Props {
@@ -17,7 +17,7 @@ const d = t(lang).hero;
     <div class="hero-copy">
       <a class="pill" href="https://github.com/tao12345666333/ankacloud" target="_blank" rel="noopener">
         <span class="dot"></span>
-        <span>{d.pill}</span>
+        <span>v{VERSION} · {d.pill}</span>
         <span class="arrow">→</span>
       </a>
       <h1>

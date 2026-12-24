@@ -12,7 +12,7 @@ ankacloud is a single-process control plane: it tracks threads, manages sandbox 
 
 The alternative is to run the agent in the control plane and proxy its shell and file tools into a sandbox. That would mean rewriting every built-in ankaloop tool — and breaking the assumption that skills, hooks, and MCP have direct access to a local filesystem.
 
-The cleanest split is **one sandbox per thread**: `anka serve` runs inside it, and the control plane talks to it over HTTPS (`get_host(8080)` with the traffic token and ankaloop's API key).
+The cleanest split is **one sandbox per thread**: `anka serve` runs inside it, and the control plane connects through the provider's authenticated URL. Cloud providers use HTTPS and their traffic credentials; local Docker uses container networking. The agent always requires its own API key.
 
 ```
 Web UI (HTTP/SSE)  ─┐
@@ -26,7 +26,7 @@ Telegram (Bot API) ─┘      one FastAPI process               sandbox B (thre
 | Module | Responsibility |
 | --- | --- |
 | `threads/` | Thread registry and state machine: `none → creating → running → paused → killed` |
-| `sandbox/` | The `SandboxProvider` interface and capability catalog: E2B, Tenki, Runta |
+| `sandbox/` | The `SandboxProvider` interface and capability catalog: E2B, Luxor, Runta, GMI Cloud, InstaBox, Tensorlake, and local Docker |
 | `events/` | Persists each turn's NDJSON frames and fans them out to SSE subscribers |
 | `memory/` | A per-thread HTTP memory API for the `HttpMemoryManager` inside each sandbox |
 | `home/` | Anka, the resident agent embedded in the control plane, plus memory consolidation |

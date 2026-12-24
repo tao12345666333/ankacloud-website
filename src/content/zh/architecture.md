@@ -12,7 +12,7 @@ ankacloud 是一个单进程控制面，负责会话管理、沙箱生命周期�
 
 另一种常见做法是在控制面里跑 Agent，再把 Shell 和文件操作远程代理进沙箱。但这不仅意味着要重写 ankaloop 的全部内置工具，还会破坏 Skills、Hooks 和 MCP 对本地文件系统的天然假设。
 
-因此最直接、最干净的架构是：**每个会话独占一个沙箱**，沙箱内直接运行 `anka serve`，控制面仅通过 HTTPS 与其通信（基于 `get_host(8080)`、traffic token 与 ankaloop API key）。
+因此最直接、最干净的架构是：**每个会话独占一个沙箱**，沙箱内直接运行 `anka serve`，控制面通过 Provider 提供的鉴权地址与其通信。云端 Provider 使用 HTTPS 及各自的流量凭据，本地 Docker 使用容器网络；Agent 自身的 API key 始终必需。
 
 ```
 Web UI (HTTP/SSE)  ─┐
@@ -26,7 +26,7 @@ Telegram (Bot API) ─┘      单进程 FastAPI            sandbox B (thread B)
 | 模块 | 职责 |
 | --- | --- |
 | `threads/` | 会话存储与状态机：`none → creating → running → paused → killed` |
-| `sandbox/` | `SandboxProvider` 统一接口与能力目录：E2B、Tenki、Runta |
+| `sandbox/` | `SandboxProvider` 统一接口与能力目录：E2B、Luxor、Runta、GMI Cloud、InstaBox、Tensorlake 与本地 Docker |
 | `events/` | 持久化每轮对话的 NDJSON 事件帧，并实时分发给 SSE 订阅者 |
 | `memory/` | 按会话隔离的 HTTP 记忆 API，供沙箱内的 `HttpMemoryManager` 调用 |
 | `home/` | 内嵌在控制面里的常驻管家 Anka，以及记忆整理机制 |

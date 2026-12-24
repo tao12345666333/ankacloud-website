@@ -11,7 +11,7 @@ const d = t(lang).quickstart;
 const tabs = [
   { label: d.docker, cmd: INSTALL.docker },
   { label: d.local, cmd: INSTALL.run },
-  { label: d.server, cmd: INSTALL.install },
+  { label: d.cloud, cmd: INSTALL.cloud },
 ];
 ---
 
@@ -21,7 +21,7 @@ const tabs = [
       <p class="eyebrow">{d.eyebrow}</p>
       <h2>{d.title}</h2>
       <p class="lede">
-        {d.ledeBefore}<a href={UV_URL} target="_blank" rel="noopener">uv</a>{d.ledeAfter}<code>E2B_API_KEY</code>{d.ledeAnd}<code>OR_*</code>{d.ledeEnd}
+        {d.ledeBefore}<a href={UV_URL} target="_blank" rel="noopener">uv</a>{d.ledeAfter}
       </p>
       <div class="steps">
         <div class="step">
@@ -30,25 +30,21 @@ const tabs = [
             <b>{d.step1}</b>
             <pre class="code"><code><span class="c">$</span> git clone {REPO_URL}.git
 <span class="c">$</span> cd ankacloud
-<span class="c">$</span> uv sync --frozen</code></pre>
+</code></pre>
           </div>
         </div>
         <div class="step">
           <span class="step-no">2</span>
           <div>
             <b>{d.step2}</b>
-            <p class="keys">
-              {INSTALL.env.map((k) => <code>{k}</code>)}
-            </p>
+            <pre class="code"><code><span class="c">$</span> docker compose up --build</code></pre>
           </div>
         </div>
         <div class="step">
           <span class="step-no">3</span>
           <div>
             <b>{d.step3}</b>
-            <pre class="code"><code><span class="c">$</span> uv run uvicorn ankacloud.main:app \
-    --host 127.0.0.1 --port 8000
-<span class="c"># →</span> <span class="p">{`{"ok": true}`}</span>  <span class="c">http://127.0.0.1:8000/api/health</span></code></pre>
+            <p class="setup">{d.setup}</p>
           </div>
         </div>
       </div>
@@ -87,7 +83,7 @@ const tabs = [
   .quick { display: grid; grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr); gap: 56px; align-items: start; }
   .quick-copy h2 { font-size: clamp(28px, 3.6vw, 40px); margin-top: 14px; }
   .lede { margin-top: 16px; font-size: 15.5px; line-height: 1.75; color: var(--text-2); }
-  .lede code, .keys code { background: var(--code-bg); border: 1px solid var(--code-border); border-radius: 5px; padding: 1px 6px; color: var(--text); }
+  .lede code { background: var(--code-bg); border: 1px solid var(--code-border); border-radius: 5px; padding: 1px 6px; color: var(--text); }
 
   .steps { display: flex; flex-direction: column; gap: 22px; margin-top: 30px; }
   .step { display: flex; gap: 14px; }
@@ -98,7 +94,7 @@ const tabs = [
   }
   .step b { display: block; font-size: 14.5px; font-weight: 620; }
   .step .code { margin-top: 10px; font-size: 12.5px; padding: 12px 14px; white-space: pre-wrap; overflow-wrap: anywhere; }
-  .keys { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 10px; }
+  .setup { margin-top: 8px; color: var(--text-2); font-size: 13.5px; line-height: 1.7; }
   .links { display: flex; gap: 20px; flex-wrap: wrap; margin-top: 28px; font-size: 14px; font-weight: 500; }
 
   .quick-terminal {

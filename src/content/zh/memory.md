@@ -46,4 +46,4 @@ Anka 是内嵌在控制面里的常驻 Agent，固定会话 ID 为 `home`。因�
 ## 下一步
 
 - [部署与运维](../self-hosting/)
-- [仓库里的设计文档](https://github.com/tao12345666333/ankacloud/blob/main/docs/DESIGN.md)
+- [仓库里的架构文档](https://github.com/tao12345666333/ankacloud/blob/main/docs/architecture.md)
