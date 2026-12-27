@@ -34,6 +34,13 @@ const d = t(lang).memory;
           ))
         }
       </ol>
+
+      <p class="clip-link">
+        <a href="#demo" data-demo-clip="memory">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><polygon points="7 5 19 12 7 19 7 5" /></svg>
+          {d.watchClip} →
+        </a>
+      </p>
     </div>
 
     <div class="memory-side">
@@ -81,6 +88,9 @@ const d = t(lang).memory;
   }
   .steps b { display: block; font-size: 14.5px; font-weight: 620; }
   .steps p { margin-top: 3px; font-size: 14px; line-height: 1.65; color: var(--text-2); }
+  .clip-link { margin-top: 24px; font-size: 14px; font-weight: 550; }
+  .clip-link a { display: inline-flex; align-items: center; gap: 7px; }
+  .clip-link svg { width: 12px; height: 12px; fill: currentColor; stroke: none; }
 
   .tree {
     border-radius: var(--r-xl); border: 1px solid var(--border-strong); background: var(--surface);

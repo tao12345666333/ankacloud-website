@@ -18,7 +18,7 @@ export const ui = {
     },
     header: {
       home: "ankacloud home",
-      nav: { features: "Features", architecture: "Architecture", memory: "Memory", quickstart: "Quickstart" },
+      nav: { demo: "Demo", features: "Features", architecture: "Architecture", memory: "Memory", quickstart: "Quickstart" },
       theme: "Toggle light and dark theme",
     },
     hero: {
@@ -29,10 +29,53 @@ export const ui = {
       title2After: " cloud sandbox.",
       lede: "A single-user control plane for cloud-sandboxed agents. Start a thread from the web UI or Telegram — it writes code, runs shell commands, browses the web, and opens PRs inside its own sandbox, while remembering who you are and what you decided across every past thread.",
       start: "Get started",
+      watchDemo: "Watch demo",
       how: "See how it works",
       facts: ["Python process", "SQLite file", "1 thread = 1 sandbox", "Apache-2.0"],
       alt: "The ankacloud thread view: the agent's tool calls and final report for a fix, running in its own cloud sandbox",
       caption: "A real thread: the agent fixes an SSE reconnect race in its own E2B sandbox, runs all 416 tests, and opens draft PR #127.",
+    },
+    demo: {
+      eyebrow: "See it in action",
+      title: "From prompt to passing test,<br />in under a minute.",
+      lede: "Recorded on a real ankacloud v1.2.0 instance running tasks in E2B and InstaBox sandboxes. Watch the 76-second overview, or jump straight to a feature clip.",
+      play: "Play overview",
+      recordedNote: "Real v1.2.0 instance · English audio · EN / 中文 captions",
+      burnedNote: "Real v1.2.0 instance · English audio · burned-in captions",
+      captionsEn: "English",
+      captionsZh: "中文",
+      clips: {
+        overview: {
+          title: "Full overview",
+          short: "Prompt to diff, cross-sandbox memory, parallel Board, 7 runtimes, and Docker start.",
+          caption: "Full 1:16 walkthrough: a real task from prompt to passing test and diff (46 s elapsed), cross-sandbox memory, parallel Board, seven runtimes, and one-command Docker start.",
+        },
+        memory: {
+          title: "Long-term memory",
+          short: "Teach a preference once; a new thread on another provider applies it.",
+          caption: "Tell Anka your PR format once; a fresh thread on a different sandbox provider follows it without being reminded.",
+        },
+        "prompt-to-diff": {
+          title: "Prompt to diff",
+          short: "One task end to end: sandbox boot, code, passing test, and diff.",
+          caption: "One thread, one sandbox: boots, clones the repo, writes a health check endpoint and test, verifies it passes, and returns the full diff.",
+        },
+        "parallel-threads": {
+          title: "Parallel threads",
+          short: "Anka splits work into threads; the Board tracks every lane live.",
+          caption: "Ask Anka once to split multi-part work into parallel threads and monitor every lane live on the Board.",
+        },
+        "sandbox-runtimes": {
+          title: "7 sandbox runtimes",
+          short: "Switch providers per project, with automatic idle pause and resume.",
+          caption: "Configure seven cloud and local Docker runtimes behind one interface, with automatic idle pause and seamless resume.",
+        },
+        "quick-start": {
+          title: "Quick start",
+          short: "From git clone and Docker Compose to a running instance in seconds.",
+          caption: "Clone the repo, run Docker Compose, add a model endpoint and sandbox in Settings — one process, one SQLite file.",
+        },
+      },
     },
     features: {
       eyebrow: "Why ankacloud",
@@ -166,6 +209,7 @@ export const ui = {
       ],
       truth: "single source of truth",
       local: "local",
+      watchClip: "Watch 0:32 memory demo",
     },
     gallery: {
       eyebrow: "In the wild",
@@ -270,6 +314,7 @@ export const ui = {
         ["telegram channel", "not configured"],
       ],
       links: { docker: "Run with Docker", quick: "Full quickstart", deploy: "systemd deploy & operations" },
+      watchClip: "Watch 0:24 quick-start demo",
     },
     usecases: {
       eyebrow: "Who it's for",
@@ -318,7 +363,7 @@ export const ui = {
     },
     header: {
       home: "ankacloud 首页",
-      nav: { features: "特性", architecture: "架构", memory: "记忆", quickstart: "快速开始" },
+      nav: { demo: "演示", features: "特性", architecture: "架构", memory: "记忆", quickstart: "快速开始" },
       theme: "切换深浅色主题",
     },
     hero: {
@@ -329,10 +374,53 @@ export const ui = {
       title2After: "的云沙箱里工作。",
       lede: "专为个人打造的云沙箱 Agent 控制面。在 Web 或 Telegram 里随时发起一个会话，它会在专属的云端沙箱里写代码、跑命令、查网页、提 PR——同时始终记得你是谁，以及你在其他会话里做过的每一个决定。",
       start: "立即上手",
+      watchDemo: "观看演示",
       how: "了解架构原理",
       facts: ["个 Python 进程", "个 SQLite 文件", "每会话独立沙箱", "Apache-2.0 开源"],
       alt: "ankacloud 会话视图：Agent 在独立云沙箱中修复 Bug 的完整工具调用与最终报告",
       caption: "真实运行截图：Agent 在独立 E2B 沙箱中修复 SSE 重连竞态，跑通全部 416 项测试，并提交草稿 PR #127。",
+    },
+    demo: {
+      eyebrow: "实机演示",
+      title: "从一句话需求到测试通过，<br />不到一分钟。",
+      lede: "全部画面采自真实运行的 ankacloud v1.2.0 实例（E2B 与 InstaBox 沙箱）。可先看 76 秒完整总览，或直接切换下方单个功能短片。",
+      play: "播放总览演示",
+      recordedNote: "真实 v1.2.0 实例录制 · 英文配音 · 支持中英双语字幕",
+      burnedNote: "真实 v1.2.0 实例录制 · 英文配音 · 内嵌英文字幕",
+      captionsEn: "English",
+      captionsZh: "中文",
+      clips: {
+        overview: {
+          title: "完整总览",
+          short: "端到端开发、跨沙箱记忆、并行看板、7 种沙箱与一行 Docker 启动。",
+          caption: "1:16 完整演示：从需求到测试通过与完整 diff（真实耗时 46 秒）、跨沙箱记忆、并行 Board、七种运行时与单命令启动。",
+        },
+        memory: {
+          title: "长期记忆",
+          short: "交代一次偏好，换新沙箱、新 Provider 依然自动遵循。",
+          caption: "只需告诉 Anka 一次 PR 描述偏好；在新沙箱、不同 Provider 开启会话时，无需提醒自动套用。",
+        },
+        "prompt-to-diff": {
+          title: "需求到 Diff",
+          short: "单任务端到端：拉起沙箱、写代码、跑通测试并输出 Diff。",
+          caption: "一会话一沙箱：自动启动环境、克隆仓库、编写健康检查接口与测试并跑通，交付可直接审阅的完整 diff。",
+        },
+        "parallel-threads": {
+          title: "多任务并行",
+          short: "Anka 自动拆分并派发多会话，Board 实时汇总各列进度。",
+          caption: "一句话让 Anka 拆分成多个并行会话，所有状态实时同步到 Board 看板，完成后统一汇报。",
+        },
+        "sandbox-runtimes": {
+          title: "7 种沙箱运行时",
+          short: "按项目切换云端与本地 Docker 运行时，闲置自动休眠唤醒。",
+          caption: "同一套配置管理七种云端与本地 Docker 运行时，闲置自动休眠省成本，来消息立即恢复现场。",
+        },
+        "quick-start": {
+          title: "快速启动",
+          short: "一条 Docker Compose 命令拉起完整实例，零额外中间件。",
+          caption: "克隆仓库、执行 Docker Compose、在面板配好模型与沙箱即可使用——单进程、单 SQLite 文件。",
+        },
+      },
     },
     features: {
       eyebrow: "为什么选择 ankacloud",
@@ -466,6 +554,7 @@ export const ui = {
       ],
       truth: "唯一数据源",
       local: "本地直连",
+      watchClip: "观看 0:32 长期记忆演示",
     },
     gallery: {
       eyebrow: "真实界面",
@@ -570,6 +659,7 @@ export const ui = {
         ["telegram channel", "未配置"],
       ],
       links: { docker: "使用 Docker 运行", quick: "完整快速开始指南", deploy: "systemd 部署与运维指南" },
+      watchClip: "观看 0:24 快速启动演示",
     },
     usecases: {
       eyebrow: "适合谁用",

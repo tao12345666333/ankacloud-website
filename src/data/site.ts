@@ -10,6 +10,65 @@ export const E2B_URL = "https://e2b.dev";
 export const UV_URL = "https://github.com/astral-sh/uv";
 export const LICENSE_URL = `${REPO_URL}/blob/main/LICENSE`;
 
+export const MEDIA_BASE = "https://static.ankacloud.moelove.info/ankacloud-zo";
+
+export type DemoClipId =
+  | "overview"
+  | "memory"
+  | "prompt-to-diff"
+  | "parallel-threads"
+  | "sandbox-runtimes"
+  | "quick-start";
+
+export interface DemoClip {
+  id: DemoClipId;
+  duration: string;
+  src: string;
+  poster?: string;
+  /** True when the video uses external WebVTT <track> captions instead of burned-in text. */
+  externalCaptions: boolean;
+}
+
+export const DEMO_CLIPS: readonly DemoClip[] = [
+  {
+    id: "overview",
+    duration: "1:16",
+    src: `${MEDIA_BASE}/ankacloud-overview-1080p-nocaptions.mp4`,
+    poster: `${MEDIA_BASE}/ankacloud-overview-poster.png`,
+    externalCaptions: true,
+  },
+  {
+    id: "memory",
+    duration: "0:32",
+    src: `${MEDIA_BASE}/ankacloud-clip-1-memory.mp4`,
+    externalCaptions: false,
+  },
+  {
+    id: "prompt-to-diff",
+    duration: "0:29",
+    src: `${MEDIA_BASE}/ankacloud-clip-2-prompt-to-diff.mp4`,
+    externalCaptions: false,
+  },
+  {
+    id: "parallel-threads",
+    duration: "0:24",
+    src: `${MEDIA_BASE}/ankacloud-clip-3-parallel-threads.mp4`,
+    externalCaptions: false,
+  },
+  {
+    id: "sandbox-runtimes",
+    duration: "0:27",
+    src: `${MEDIA_BASE}/ankacloud-clip-4-sandbox-runtimes.mp4`,
+    externalCaptions: false,
+  },
+  {
+    id: "quick-start",
+    duration: "0:24",
+    src: `${MEDIA_BASE}/ankacloud-clip-5-quick-start.mp4`,
+    externalCaptions: false,
+  },
+] as const;
+
 export const DOCS = {
   quickstart: `${REPO_URL}#quick-start`,
   docker: `${REPO_URL}/blob/main/docs/deployment.md#docker`,
