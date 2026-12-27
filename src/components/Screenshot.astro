@@ -31,6 +31,7 @@ const shown = mode === "top" ? Number(px) : height;
       width={width}
       height={shown}
       loading={priority ? "eager" : "lazy"}
+      fetchpriority={priority ? "high" : undefined}
       decoding="async"
     />
   </div>

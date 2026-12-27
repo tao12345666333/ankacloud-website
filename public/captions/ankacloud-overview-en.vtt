@@ -1,0 +1,97 @@
+WEBVTT
+
+00:00.560 --> 00:03.300
+Every coding sandbox starts from zero.
+
+00:03.350 --> 00:04.920
+Your agent shouldn’t.
+
+00:04.970 --> 00:06.740
+This is AnkaCloud.
+
+00:06.790 --> 00:09.100
+A coding agent you host yourself,
+
+00:09.150 --> 00:11.600
+with a memory that outlives the sandbox.
+
+00:11.830 --> 00:14.440
+Open a thread, and give it a real task.
+
+00:14.490 --> 00:18.029
+Add a health check endpoint, write a test, and run it.
+
+00:18.080 --> 00:20.310
+The thread gets its own sandbox.
+
+00:20.360 --> 00:23.700
+It boots, clones the repo, and gets to work.
+
+00:23.750 --> 00:26.330
+Under a minute later, the test passes.
+
+00:26.380 --> 00:28.029
+And here’s the full diff.
+
+00:28.080 --> 00:30.689
+Now, tell Anka something once.
+
+00:30.740 --> 00:33.560
+This is how I like my pull request descriptions.
+
+00:33.610 --> 00:35.380
+Then start a new thread.
+
+00:35.430 --> 00:38.020
+Different sandbox. Different provider.
+
+00:38.070 --> 00:41.510
+Ask for a PR description, and don’t mention the format.
+
+00:41.559 --> 00:42.860
+It already knows.
+
+00:42.910 --> 00:43.720
+Why.
+
+00:43.769 --> 00:44.630
+What changed.
+
+00:44.680 --> 00:46.000
+How to test.
+
+00:46.050 --> 00:47.490
+Got more than one job?
+
+00:47.540 --> 00:49.380
+Ask Anka to split it up.
+
+00:49.430 --> 00:51.200
+Every thread lands on the board,
+
+00:51.250 --> 00:54.500
+so you can see what’s working, and what’s waiting for you.
+
+00:54.550 --> 00:57.100
+Choose from seven sandbox runtimes,
+
+00:57.150 --> 01:01.760
+including E2B, InstaBox, and Docker on your own machine.
+
+01:01.809 --> 01:04.400
+And the whole control plane is one process,
+
+01:04.450 --> 01:06.430
+and one SQLite file.
+
+01:06.480 --> 01:08.700
+One command, and it’s yours.
+
+01:08.790 --> 01:09.900
+AnkaCloud.
+
+01:09.950 --> 01:11.040
+Open a thread.
+
+01:11.090 --> 01:12.700
+Let it start remembering you.

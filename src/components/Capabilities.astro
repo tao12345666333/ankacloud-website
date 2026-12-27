@@ -28,6 +28,14 @@ const d = t(lang).capabilities;
             <li>
               <h3>{item.title}</h3>
               <p>{item.body}</p>
+              {"clip" in item && (
+                <p class="clip-link">
+                  <a href={`?clip=${item.clip}#demo`} data-demo-clip={item.clip}>
+                    <svg viewBox="0 0 24 24" aria-hidden="true"><polygon points="7 5 19 12 7 19 7 5" /></svg>
+                    {item.clipLabel} →
+                  </a>
+                </p>
+              )}
               {shot && (
                 <Screenshot
                   name={`settings-${key}`}
@@ -61,6 +69,9 @@ const d = t(lang).capabilities;
   .cap-shot :global(figcaption) { display: none; }
   h3 { font-size: 15px; font-weight: 620; letter-spacing: -0.01em; }
   p { margin-top: 8px; font-size: 13.5px; line-height: 1.7; color: var(--text-2); }
+  .clip-link { margin-top: 10px; font-size: 13px; font-weight: 550; }
+  .clip-link a { display: inline-flex; align-items: center; gap: 6px; }
+  .clip-link svg { width: 11px; height: 11px; fill: currentColor; stroke: none; }
   @media (max-width: 900px) {
     .caps { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   }

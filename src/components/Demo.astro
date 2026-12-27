@@ -1,0 +1,408 @@
+---
+// Interactive product demo player backed by Cloudflare R2: one shared <video>
+// element with bilingual WebVTT captions for the 1:16 overview and instant
+// switching across the five focused feature clips.
+import { DEMO_CLIPS, VERSION, type DemoClipId } from "../data/site";
+import { t, type Lang } from "../i18n/ui";
+
+interface Props {
+  lang: Lang;
+}
+
+const { lang } = Astro.props;
+const d = t(lang).demo;
+const base = import.meta.env.BASE_URL;
+const enVtt = `${base}captions/ankacloud-overview-en.vtt`;
+const zhVtt = `${base}captions/ankacloud-overview-zh.vtt`;
+const initial = DEMO_CLIPS[0];
+const initialCopy = d.clips[initial.id];
+const lede = d.lede.replace("{version}", VERSION);
+const recordedNote = d.recordedNote.replace("{version}", VERSION);
+const burnedNote = d.burnedNote.replace("{version}", VERSION);
+
+const videoJsonLd = {
+  "@context": "https://schema.org",
+  "@type": "VideoObject",
+  name: `ankacloud — ${initialCopy.title}`,
+  description: initialCopy.caption,
+  thumbnailUrl: initial.poster ? [initial.poster] : undefined,
+  contentUrl: initial.src,
+  duration: "PT1M16S",
+  uploadDate: "2026-12-27",
+  inLanguage: lang === "zh" ? "zh-CN" : "en",
+};
+---
+
+<section class="section" id="demo">
+  <div class="shell">
+    <div class="section-head">
+      <p class="eyebrow">{d.eyebrow}</p>
+      <h2 set:html={d.title} />
+      <p>{lede}</p>
+    </div>
+
+    <div
+      class="demo-stage"
+      data-demo-stage
+      data-lang={lang}
+      data-note-external={recordedNote}
+      data-note-burned={burnedNote}
+    >
+      <figure class="player-figure">
+        <div class="frame">
+          <div class="bar" aria-hidden="true">
+            <span class="lights"><i /><i /><i /></span>
+            <span class="url">
+              <svg viewBox="0 0 24 24"><polygon points="6.5 5 19 12 6.5 19 6.5 5" /></svg>
+              <span data-demo-url>ankacloud · demo / {initial.id}</span>
+            </span>
+            <span class="bar-duration" data-demo-duration>{initial.duration}</span>
+          </div>
+
+          <div class="video-wrap">
+            <video
+              id="demo-player"
+              controls
+              playsinline
+              preload="metadata"
+              crossorigin="anonymous"
+              poster={initial.poster}
+              width="1920"
+              height="1080"
+              src={initial.src}
+            >
+              <track
+                kind="captions"
+                src={enVtt}
+                srclang="en"
+                label={d.captionsEn}
+                default={lang === "en"}
+              />
+              <track
+                kind="captions"
+                src={zhVtt}
+                srclang="zh"
+                label={d.captionsZh}
+                default={lang === "zh"}
+              />
+            </video>
+
+            <button
+              type="button"
+              class="play-overlay"
+              data-demo-overlay
+              aria-label={`${d.play} (${initial.duration})`}
+            >
+              <span class="play-pill">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><polygon points="7 5 19 12 7 19 7 5" /></svg>
+                <span>{d.play}</span>
+                <span class="play-dur">{initial.duration}</span>
+              </span>
+            </button>
+          </div>
+        </div>
+
+        <figcaption class="player-meta">
+          <span class="player-caption" data-demo-caption>{initialCopy.caption}</span>
+          <span class="player-note" data-demo-note>{recordedNote}</span>
+        </figcaption>
+      </figure>
+
+      <div class="clips" role="group" aria-label={d.eyebrow}>
+        {
+          DEMO_CLIPS.map((clip, i) => {
+            const copy = d.clips[clip.id as DemoClipId];
+            const active = i === 0;
+            return (
+              <button
+                type="button"
+                class:list={["clip-card", { active }]}
+                aria-pressed={active ? "true" : "false"}
+                data-clip-btn={clip.id}
+                data-clip-src={clip.src}
+                data-clip-poster={clip.poster ?? ""}
+                data-clip-duration={clip.duration}
+                data-clip-caption={copy.caption}
+                data-clip-external={clip.externalCaptions ? "true" : "false"}
+              >
+                <span class="clip-top">
+                  <span class="clip-title">
+                    <svg class="clip-icon" viewBox="0 0 24 24" aria-hidden="true">
+                      <polygon points="7 5 19 12 7 19 7 5" />
+                    </svg>
+                    {copy.title}
+                  </span>
+                  <span class="clip-dur">{clip.duration}</span>
+                </span>
+                <span class="clip-short">{copy.short}</span>
+              </button>
+            );
+          })
+        }
+      </div>
+    </div>
+  </div>
+  <script is:inline type="application/ld+json" set:html={JSON.stringify(videoJsonLd)} />
+</section>
+
+<script>
+  const stage = document.querySelector<HTMLElement>("[data-demo-stage]");
+  const video = document.getElementById("demo-player") as HTMLVideoElement | null;
+  if (stage && video) {
+    const lang = stage.dataset.lang === "zh" ? "zh" : "en";
+    const noteExternal = stage.dataset.noteExternal ?? "";
+    const noteBurned = stage.dataset.noteBurned ?? "";
+    const overlay = stage.querySelector<HTMLButtonElement>("[data-demo-overlay]");
+    const urlEl = stage.querySelector<HTMLElement>("[data-demo-url]");
+    const durEl = stage.querySelector<HTMLElement>("[data-demo-duration]");
+    const captionEl = stage.querySelector<HTMLElement>("[data-demo-caption]");
+    const noteEl = stage.querySelector<HTMLElement>("[data-demo-note]");
+    const buttons = Array.from(stage.querySelectorAll<HTMLButtonElement>("[data-clip-btn]"));
+
+    const hideOverlay = () => {
+      if (overlay) overlay.hidden = true;
+      video.controls = true;
+    };
+
+    // Hide native browser controls while the custom poster overlay is shown so
+    // WebKit doesn't dim the poster or draw a second play button over the title.
+    if (overlay && !overlay.hidden) {
+      video.controls = false;
+    }
+
+    const syncTracks = (external: boolean) => {
+      const tracks = video.textTracks;
+      for (let i = 0; i < tracks.length; i++) {
+        const tr = tracks[i];
+        if (!external) {
+          tr.mode = "disabled";
+        } else {
+          tr.mode = tr.language === lang ? "showing" : "hidden";
+        }
+      }
+    };
+
+    const selectClip = (clipId: string, autoplay: boolean, syncUrl = true) => {
+      const btn = buttons.find((b) => b.dataset.clipBtn === clipId);
+      if (!btn) return;
+
+      const src = btn.dataset.clipSrc ?? "";
+      const poster = btn.dataset.clipPoster ?? "";
+      const duration = btn.dataset.clipDuration ?? "";
+      const caption = btn.dataset.clipCaption ?? "";
+      const external = btn.dataset.clipExternal === "true";
+
+      buttons.forEach((b) => {
+        const isCurrent = b === btn;
+        b.classList.toggle("active", isCurrent);
+        b.setAttribute("aria-pressed", String(isCurrent));
+      });
+
+      if (urlEl) urlEl.textContent = `ankacloud · demo / ${clipId}`;
+      if (durEl) durEl.textContent = duration;
+      if (captionEl) captionEl.textContent = caption;
+      if (noteEl) noteEl.textContent = external ? noteExternal : noteBurned;
+
+      if (syncUrl) {
+        try {
+          const nextUrl = new URL(window.location.href);
+          if (clipId === "overview") {
+            nextUrl.searchParams.delete("clip");
+          } else {
+            nextUrl.searchParams.set("clip", clipId);
+          }
+          nextUrl.hash = "demo";
+          history.replaceState(null, "", `${nextUrl.pathname}${nextUrl.search}${nextUrl.hash}`);
+        } catch {}
+      }
+
+      const changed = video.getAttribute("src") !== src;
+      if (changed) {
+        if (poster) {
+          video.setAttribute("poster", poster);
+        } else {
+          video.removeAttribute("poster");
+        }
+        video.setAttribute("src", src);
+        video.load();
+      }
+
+      syncTracks(external);
+
+      if (autoplay) {
+        hideOverlay();
+        video.play().catch(() => {});
+      } else if (!poster) {
+        hideOverlay();
+      }
+    };
+
+    overlay?.addEventListener("click", () => {
+      hideOverlay();
+      syncTracks(true);
+      video.play().catch(() => {});
+    });
+
+    video.addEventListener("play", hideOverlay);
+
+    // Ensure the default caption track matches the current locale once metadata loads.
+    video.addEventListener("loadedmetadata", () => {
+      const activeBtn = buttons.find((b) => b.classList.contains("active"));
+      syncTracks(activeBtn?.dataset.clipExternal === "true");
+    });
+
+    buttons.forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const id = btn.dataset.clipBtn;
+        if (id) selectClip(id, true, true);
+      });
+    });
+
+    // Contextual jump links elsewhere on the page (Hero, Workflows, Memory, Capabilities, QuickStart).
+    document.querySelectorAll<HTMLElement>("[data-demo-clip]").forEach((trigger) => {
+      trigger.addEventListener("click", (e) => {
+        const id = trigger.dataset.demoClip;
+        if (!id) return;
+        e.preventDefault();
+        const section = document.getElementById("demo");
+        section?.scrollIntoView({ behavior: "smooth", block: "start" });
+        selectClip(id, true, true);
+      });
+    });
+
+    // Support direct links such as /?clip=memory#demo.
+    const initialClip = new URLSearchParams(window.location.search).get("clip");
+    if (initialClip && buttons.some((b) => b.dataset.clipBtn === initialClip)) {
+      selectClip(initialClip, false, false);
+    }
+  }
+</script>
+
+<style>
+  .demo-stage { display: flex; flex-direction: column; gap: 24px; }
+  .player-figure { margin: 0; }
+  .frame {
+    border-radius: var(--r-lg); overflow: hidden;
+    border: 1px solid var(--border-strong);
+    background: var(--surface);
+    box-shadow: var(--shadow-3);
+  }
+  .bar {
+    display: flex; align-items: center; gap: 12px; height: 34px; padding: 0 12px;
+    background: var(--surface-2); border-bottom: 1px solid var(--border);
+  }
+  .lights { display: inline-flex; gap: 6px; }
+  .lights i { width: 10px; height: 10px; border-radius: 50%; background: var(--border-strong); }
+  .url {
+    display: inline-flex; align-items: center; gap: 6px; margin: 0 auto;
+    height: 22px; padding: 0 12px; border-radius: 6px;
+    background: var(--surface); border: 1px solid var(--border);
+    font-size: 11.5px; color: var(--text-3); font-family: var(--font-mono);
+  }
+  .url svg { width: 10px; height: 10px; fill: var(--accent); stroke: none; }
+  .bar-duration {
+    min-width: 42px; text-align: right; flex: none;
+    font-family: var(--font-mono); font-size: 11.5px; font-variant-numeric: tabular-nums;
+    color: var(--text-3);
+  }
+
+  .video-wrap {
+    position: relative;
+    aspect-ratio: 16 / 9;
+    background: #14130f;
+  }
+  video {
+    display: block; width: 100%; height: 100%;
+    object-fit: contain; background: #14130f;
+  }
+
+  /* Position the play pill in the open lower band so the centered poster
+     headline ("Every sandbox forgets. Anka doesn't.") stays unobstructed. */
+  .play-overlay {
+    position: absolute; inset: 0; border: 0; padding: 0;
+    background: transparent; cursor: pointer;
+    display: flex; align-items: flex-end; justify-content: center;
+    padding-bottom: clamp(18px, 11%, 68px);
+    transition: background .18s ease;
+  }
+  .play-overlay:hover { background: rgb(23 21 15 / .06); }
+  .play-pill {
+    display: inline-flex; align-items: center; gap: 10px;
+    height: 46px; padding: 0 20px; border-radius: 999px;
+    background: var(--accent-fill); color: var(--accent-contrast);
+    font-size: 14.5px; font-weight: 600; letter-spacing: -0.01em;
+    box-shadow: 0 12px 28px rgb(23 21 15 / .22), 0 0 0 1px rgb(255 255 255 / .12) inset;
+    transition: background .14s ease, transform .14s ease, box-shadow .14s ease;
+  }
+  .play-overlay:hover .play-pill {
+    background: var(--accent-fill-hover);
+    transform: translateY(-2px);
+    box-shadow: 0 16px 34px rgb(23 21 15 / .28), 0 0 0 1px rgb(255 255 255 / .16) inset;
+  }
+  .play-pill svg { width: 14px; height: 14px; fill: currentColor; stroke: none; }
+  .play-dur {
+    padding-left: 8px; border-left: 1px solid rgb(251 247 240 / .28);
+    font-family: var(--font-mono); font-size: 12.5px; font-variant-numeric: tabular-nums;
+    opacity: .92;
+  }
+
+  .player-meta {
+    display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between;
+    gap: 8px 20px; margin-top: 14px; font-size: 13px; color: var(--text-3);
+  }
+  .player-caption { color: var(--text-2); flex: 1 1 420px; line-height: 1.55; }
+  .player-note { font-family: var(--font-mono); font-size: 11.5px; color: var(--text-3); white-space: nowrap; }
+
+  .clips {
+    display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px;
+  }
+  .clip-card {
+    appearance: none; -webkit-appearance: none;
+    display: flex; flex-direction: column; gap: 7px; text-align: left;
+    padding: 15px 16px; border-radius: var(--r-md);
+    border: 1px solid var(--border); background: var(--surface);
+    cursor: pointer; box-shadow: var(--shadow-1);
+    transition: border-color .14s ease, box-shadow .14s ease, transform .14s ease;
+  }
+  .clip-card:hover {
+    border-color: var(--border-strong); background: var(--surface-2);
+    transform: translateY(-1px);
+  }
+  .clip-card.active {
+    border-color: var(--accent); background: var(--surface);
+    box-shadow: 0 0 0 1px var(--accent), var(--shadow-2);
+  }
+  .clip-top {
+    display: flex; align-items: center; justify-content: space-between; gap: 8px;
+  }
+  .clip-title {
+    display: inline-flex; align-items: center; gap: 7px;
+    font-size: 14px; font-weight: 620; color: var(--text); letter-spacing: -0.01em;
+  }
+  .clip-icon {
+    width: 11px; height: 11px; flex: none;
+    fill: var(--text-3); transition: fill .14s ease;
+  }
+  .clip-card.active .clip-icon { fill: var(--accent); }
+  .clip-dur {
+    flex: none; padding: 2px 7px; border-radius: 999px;
+    background: var(--surface-2); color: var(--text-3);
+    font-family: var(--font-mono); font-size: 11px; font-variant-numeric: tabular-nums;
+  }
+  .clip-card.active .clip-dur {
+    background: var(--accent-soft); color: var(--accent-text); font-weight: 600;
+  }
+  .clip-short {
+    font-size: 12.5px; line-height: 1.55; color: var(--text-2);
+  }
+
+  @media (max-width: 900px) {
+    .clips { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .player-note { white-space: normal; }
+  }
+  @media (max-width: 560px) {
+    .clips { grid-template-columns: 1fr; }
+    .play-overlay { padding-bottom: 14px; }
+    .play-pill { height: 38px; padding: 0 14px; font-size: 13px; gap: 8px; }
+  }
+</style>

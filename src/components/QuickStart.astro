@@ -49,6 +49,10 @@ const tabs = [
         </div>
       </div>
       <p class="links">
+        <a href="?clip=quick-start#demo" data-demo-clip="quick-start" class="link-clip">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><polygon points="7 5 19 12 7 19 7 5" /></svg>
+          {d.watchClip} →
+        </a>
         <a href={DOCS.docker} target="_blank" rel="noopener">{d.links.docker} →</a>
         <a href={DOCS.quickstart} target="_blank" rel="noopener">{d.links.quick} →</a>
         <a href={DOCS.deploy} target="_blank" rel="noopener">{d.links.deploy} →</a>
@@ -96,6 +100,8 @@ const tabs = [
   .step .code { margin-top: 10px; font-size: 12.5px; padding: 12px 14px; white-space: pre-wrap; overflow-wrap: anywhere; }
   .setup { margin-top: 8px; color: var(--text-2); font-size: 13.5px; line-height: 1.7; }
   .links { display: flex; gap: 20px; flex-wrap: wrap; margin-top: 28px; font-size: 14px; font-weight: 500; }
+  .link-clip { display: inline-flex; align-items: center; gap: 6px; }
+  .link-clip svg { width: 11px; height: 11px; fill: currentColor; stroke: none; }
 
   .quick-terminal {
     border-radius: var(--r-lg); overflow: hidden; background: #17150f; border: 1px solid #2c2a22;

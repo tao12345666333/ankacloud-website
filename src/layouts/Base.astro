@@ -1,5 +1,6 @@
 ---
 import "../styles/global.css";
+import { CF_ANALYTICS_TOKEN, MEDIA_ORIGIN } from "../data/site";
 import { defaultLang, languages, type Lang } from "../i18n/ui";
 
 interface Props {
@@ -40,6 +41,7 @@ const staging = !!import.meta.env.PUBLIC_STAGING;
     <link rel="icon" href={`${import.meta.env.BASE_URL}favicon.ico`} sizes="32x32" />
     <link rel="icon" href={`${import.meta.env.BASE_URL}favicon.svg`} type="image/svg+xml" />
     <link rel="apple-touch-icon" href={`${import.meta.env.BASE_URL}apple-touch-icon.png`} />
+    <link rel="preconnect" href={MEDIA_ORIGIN} crossorigin />
 
     <meta property="og:type" content="website" />
     <meta property="og:site_name" content="ankacloud" />
@@ -72,5 +74,15 @@ const staging = !!import.meta.env.PUBLIC_STAGING;
   </head>
   <body data-lang={lang} data-languages={Object.keys(languages).join(",")}>
     <slot />
+    {
+      import.meta.env.PROD && !staging && CF_ANALYTICS_TOKEN && (
+        <script
+          is:inline
+          type="module"
+          src="https://static.cloudflareinsights.com/beacon.min.js"
+          data-cf-beacon={JSON.stringify({ token: CF_ANALYTICS_TOKEN })}
+        />
+      )
+    }
   </body>
 </html>
