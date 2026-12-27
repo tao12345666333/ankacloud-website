@@ -10,7 +10,8 @@ export const E2B_URL = "https://e2b.dev";
 export const UV_URL = "https://github.com/astral-sh/uv";
 export const LICENSE_URL = `${REPO_URL}/blob/main/LICENSE`;
 
-export const MEDIA_BASE = "https://static.ankacloud.moelove.info/ankacloud-zo";
+export const MEDIA_ORIGIN = "https://static.ankacloud.moelove.info";
+export const MEDIA_BASE = `${MEDIA_ORIGIN}/ankacloud-zo`;
 
 export type DemoClipId =
   | "overview"

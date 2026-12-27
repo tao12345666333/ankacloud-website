@@ -146,7 +146,7 @@ p { margin: 0; }
 a { color: var(--link); text-decoration: none; }
 a:hover { text-decoration: underline; text-underline-offset: 2px; }
 img { max-width: 100%; height: auto; display: block; }
-button { font: inherit; color: inherit; }
+button { font: inherit; color: inherit; appearance: none; -webkit-appearance: none; }
 code, kbd, pre { font-family: var(--font-mono); }
 ::selection { background: var(--accent-soft); color: var(--text); }
 :focus-visible { outline: none; box-shadow: var(--ring); border-radius: var(--r-xs); }

@@ -30,7 +30,6 @@ export const ui = {
       lede: "A single-user control plane for cloud-sandboxed agents. Start a thread from the web UI or Telegram — it writes code, runs shell commands, browses the web, and opens PRs inside its own sandbox, while remembering who you are and what you decided across every past thread.",
       start: "Get started",
       watchDemo: "Watch demo",
-      how: "See how it works",
       facts: ["Python process", "SQLite file", "1 thread = 1 sandbox", "Apache-2.0"],
       alt: "The ankacloud thread view: the agent's tool calls and final report for a fix, running in its own cloud sandbox",
       caption: "A real thread: the agent fixes an SSE reconnect race in its own E2B sandbox, runs all 416 tests, and opens draft PR #127.",
@@ -38,10 +37,10 @@ export const ui = {
     demo: {
       eyebrow: "See it in action",
       title: "From prompt to passing test,<br />in under a minute.",
-      lede: "Recorded on a real ankacloud v1.2.0 instance running tasks in E2B and InstaBox sandboxes. Watch the 76-second overview, or jump straight to a feature clip.",
+      lede: "Recorded on a real ankacloud v{version} instance running tasks in E2B and InstaBox sandboxes. Watch the 76-second overview, or jump straight to a feature clip.",
       play: "Play overview",
-      recordedNote: "Real v1.2.0 instance · English audio · EN / 中文 captions",
-      burnedNote: "Real v1.2.0 instance · English audio · burned-in captions",
+      recordedNote: "Real v{version} instance · English audio · EN / 中文 captions",
+      burnedNote: "Real v{version} instance · English audio · burned-in captions",
       captionsEn: "English",
       captionsZh: "中文",
       clips: {
@@ -145,6 +144,8 @@ export const ui = {
           title: "Five lanes, every thread at a glance",
           body: "Every thread is a card on the Board. Its lane is derived straight from the latest turn — Todo, In progress, Needs you (last turn failed), Waiting for you (the agent replied), or Done — so the board never drifts from reality.",
           shot: "board",
+          clip: "parallel-threads",
+          clipLabel: "Watch 0:24 parallel threads demo",
         },
         {
           tag: "Memory",
@@ -267,6 +268,8 @@ export const ui = {
           title: "Sandbox runtimes",
           body: "E2B, Luxor, Runta, GMI Cloud, InstaBox, Tensorlake, and local Docker sit behind one SandboxProvider interface, with a capability catalog that builds each runtime's settings form automatically.",
           shot: "sandbox",
+          clip: "sandbox-runtimes",
+          clipLabel: "Watch 0:27 runtimes demo",
         },
         {
           title: "MCP",
@@ -375,7 +378,6 @@ export const ui = {
       lede: "专为个人打造的云沙箱 Agent 控制面。在 Web 或 Telegram 里随时发起一个会话，它会在专属的云端沙箱里写代码、跑命令、查网页、提 PR——同时始终记得你是谁，以及你在其他会话里做过的每一个决定。",
       start: "立即上手",
       watchDemo: "观看演示",
-      how: "了解架构原理",
       facts: ["个 Python 进程", "个 SQLite 文件", "每会话独立沙箱", "Apache-2.0 开源"],
       alt: "ankacloud 会话视图：Agent 在独立云沙箱中修复 Bug 的完整工具调用与最终报告",
       caption: "真实运行截图：Agent 在独立 E2B 沙箱中修复 SSE 重连竞态，跑通全部 416 项测试，并提交草稿 PR #127。",
@@ -383,10 +385,10 @@ export const ui = {
     demo: {
       eyebrow: "实机演示",
       title: "从一句话需求到测试通过，<br />不到一分钟。",
-      lede: "全部画面采自真实运行的 ankacloud v1.2.0 实例（E2B 与 InstaBox 沙箱）。可先看 76 秒完整总览，或直接切换下方单个功能短片。",
+      lede: "全部画面采自真实运行的 ankacloud v{version} 实例（E2B 与 InstaBox 沙箱）。可先看 76 秒完整总览，或直接切换下方单个功能短片。",
       play: "播放总览演示",
-      recordedNote: "真实 v1.2.0 实例录制 · 英文配音 · 支持中英双语字幕",
-      burnedNote: "真实 v1.2.0 实例录制 · 英文配音 · 内嵌英文字幕",
+      recordedNote: "真实 v{version} 实例录制 · 英文配音 · 支持中英双语字幕",
+      burnedNote: "真实 v{version} 实例录制 · 英文配音 · 内嵌英文字幕",
       captionsEn: "English",
       captionsZh: "中文",
       clips: {
@@ -490,6 +492,8 @@ export const ui = {
           title: "五列看板，所有任务一目了然",
           body: "每个会话都是 Board 上的一张卡片，所在列完全由最后一轮执行结果实时推导——Todo、In progress、Needs you（上一轮失败）、Waiting for you（等待回复）和 Done。无需手动拖拽维护，看板永远与真实进度一致。",
           shot: "board",
+          clip: "parallel-threads",
+          clipLabel: "观看 0:24 多任务并行演示",
         },
         {
           tag: "记忆",
@@ -612,6 +616,8 @@ export const ui = {
           title: "多沙箱运行时",
           body: "E2B、Luxor、Runta、GMI Cloud、InstaBox、Tensorlake 与本地 Docker 统一收敛在 SandboxProvider 接口之下，并由能力目录自动生成各运行时的配置表单。",
           shot: "sandbox",
+          clip: "sandbox-runtimes",
+          clipLabel: "观看 0:27 沙箱运行时演示",
         },
         {
           title: "MCP 工具集成",

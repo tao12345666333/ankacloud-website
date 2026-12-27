@@ -2,7 +2,7 @@
 // Interactive product demo player backed by Cloudflare R2: one shared <video>
 // element with bilingual WebVTT captions for the 1:16 overview and instant
 // switching across the five focused feature clips.
-import { DEMO_CLIPS, type DemoClipId } from "../data/site";
+import { DEMO_CLIPS, VERSION, type DemoClipId } from "../data/site";
 import { t, type Lang } from "../i18n/ui";
 
 interface Props {
@@ -16,6 +16,21 @@ const enVtt = `${base}captions/ankacloud-overview-en.vtt`;
 const zhVtt = `${base}captions/ankacloud-overview-zh.vtt`;
 const initial = DEMO_CLIPS[0];
 const initialCopy = d.clips[initial.id];
+const lede = d.lede.replace("{version}", VERSION);
+const recordedNote = d.recordedNote.replace("{version}", VERSION);
+const burnedNote = d.burnedNote.replace("{version}", VERSION);
+
+const videoJsonLd = {
+  "@context": "https://schema.org",
+  "@type": "VideoObject",
+  name: `ankacloud — ${initialCopy.title}`,
+  description: initialCopy.caption,
+  thumbnailUrl: initial.poster ? [initial.poster] : undefined,
+  contentUrl: initial.src,
+  duration: "PT1M16S",
+  uploadDate: "2026-12-27",
+  inLanguage: lang === "zh" ? "zh-CN" : "en",
+};
 ---
 
 <section class="section" id="demo">
@@ -23,15 +38,15 @@ const initialCopy = d.clips[initial.id];
     <div class="section-head">
       <p class="eyebrow">{d.eyebrow}</p>
       <h2 set:html={d.title} />
-      <p>{d.lede}</p>
+      <p>{lede}</p>
     </div>
 
     <div
       class="demo-stage"
       data-demo-stage
       data-lang={lang}
-      data-note-external={d.recordedNote}
-      data-note-burned={d.burnedNote}
+      data-note-external={recordedNote}
+      data-note-burned={burnedNote}
     >
       <figure class="player-figure">
         <div class="frame">
@@ -89,11 +104,11 @@ const initialCopy = d.clips[initial.id];
 
         <figcaption class="player-meta">
           <span class="player-caption" data-demo-caption>{initialCopy.caption}</span>
-          <span class="player-note" data-demo-note>{d.recordedNote}</span>
+          <span class="player-note" data-demo-note>{recordedNote}</span>
         </figcaption>
       </figure>
 
-      <div class="clips" role="list" aria-label={d.eyebrow}>
+      <div class="clips" role="group" aria-label={d.eyebrow}>
         {
           DEMO_CLIPS.map((clip, i) => {
             const copy = d.clips[clip.id as DemoClipId];
@@ -127,6 +142,7 @@ const initialCopy = d.clips[initial.id];
       </div>
     </div>
   </div>
+  <script is:inline type="application/ld+json" set:html={JSON.stringify(videoJsonLd)} />
 </section>
 
 <script>
@@ -166,7 +182,7 @@ const initialCopy = d.clips[initial.id];
       }
     };
 
-    const selectClip = (clipId: string, autoplay: boolean) => {
+    const selectClip = (clipId: string, autoplay: boolean, syncUrl = true) => {
       const btn = buttons.find((b) => b.dataset.clipBtn === clipId);
       if (!btn) return;
 
@@ -186,6 +202,19 @@ const initialCopy = d.clips[initial.id];
       if (durEl) durEl.textContent = duration;
       if (captionEl) captionEl.textContent = caption;
       if (noteEl) noteEl.textContent = external ? noteExternal : noteBurned;
+
+      if (syncUrl) {
+        try {
+          const nextUrl = new URL(window.location.href);
+          if (clipId === "overview") {
+            nextUrl.searchParams.delete("clip");
+          } else {
+            nextUrl.searchParams.set("clip", clipId);
+          }
+          nextUrl.hash = "demo";
+          history.replaceState(null, "", `${nextUrl.pathname}${nextUrl.search}${nextUrl.hash}`);
+        } catch {}
+      }
 
       const changed = video.getAttribute("src") !== src;
       if (changed) {
@@ -225,11 +254,11 @@ const initialCopy = d.clips[initial.id];
     buttons.forEach((btn) => {
       btn.addEventListener("click", () => {
         const id = btn.dataset.clipBtn;
-        if (id) selectClip(id, true);
+        if (id) selectClip(id, true, true);
       });
     });
 
-    // Contextual jump links elsewhere on the page (e.g. Memory, QuickStart).
+    // Contextual jump links elsewhere on the page (Hero, Workflows, Memory, Capabilities, QuickStart).
     document.querySelectorAll<HTMLElement>("[data-demo-clip]").forEach((trigger) => {
       trigger.addEventListener("click", (e) => {
         const id = trigger.dataset.demoClip;
@@ -237,14 +266,14 @@ const initialCopy = d.clips[initial.id];
         e.preventDefault();
         const section = document.getElementById("demo");
         section?.scrollIntoView({ behavior: "smooth", block: "start" });
-        selectClip(id, true);
+        selectClip(id, true, true);
       });
     });
 
     // Support direct links such as /?clip=memory#demo.
     const initialClip = new URLSearchParams(window.location.search).get("clip");
     if (initialClip && buttons.some((b) => b.dataset.clipBtn === initialClip)) {
-      selectClip(initialClip, false);
+      selectClip(initialClip, false, false);
     }
   }
 </script>
@@ -328,11 +357,12 @@ const initialCopy = d.clips[initial.id];
     display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px;
   }
   .clip-card {
+    appearance: none; -webkit-appearance: none;
     display: flex; flex-direction: column; gap: 7px; text-align: left;
     padding: 15px 16px; border-radius: var(--r-md);
     border: 1px solid var(--border); background: var(--surface);
     cursor: pointer; box-shadow: var(--shadow-1);
-    transition: border-color .14s ease, background .14s ease, box-shadow .14s ease, transform .14s ease;
+    transition: border-color .14s ease, box-shadow .14s ease, transform .14s ease;
   }
   .clip-card:hover {
     border-color: var(--border-strong); background: var(--surface-2);

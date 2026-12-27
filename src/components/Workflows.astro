@@ -32,6 +32,14 @@ const shots = {
               <span class="chip chip-accent">{s.tag}</span>
               <h3>{s.title}</h3>
               <p>{s.body}</p>
+              {"clip" in s && (
+                <p class="clip-link">
+                  <a href={`?clip=${s.clip}#demo`} data-demo-clip={s.clip}>
+                    <svg viewBox="0 0 24 24" aria-hidden="true"><polygon points="7 5 19 12 7 19 7 5" /></svg>
+                    {s.clipLabel} →
+                  </a>
+                </p>
+              )}
             </div>
             <Screenshot
               name={shots[s.shot].name}
@@ -57,6 +65,9 @@ const shots = {
   .surface.flip .surface-copy { order: 2; }
   .surface-copy h3 { font-size: 26px; margin-top: 16px; letter-spacing: -0.02em; line-height: 1.25; }
   .surface-copy p { margin-top: 14px; font-size: 15.5px; line-height: 1.75; color: var(--text-2); }
+  .surface-copy .clip-link { margin-top: 18px; font-size: 14px; font-weight: 550; }
+  .surface-copy .clip-link a { display: inline-flex; align-items: center; gap: 7px; }
+  .surface-copy .clip-link svg { width: 12px; height: 12px; fill: currentColor; stroke: none; }
   @media (max-width: 900px) {
     .surfaces { gap: 56px; }
     .surface { grid-template-columns: 1fr; gap: 22px; }
