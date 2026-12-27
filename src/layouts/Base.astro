@@ -1,6 +1,6 @@
 ---
 import "../styles/global.css";
-import { MEDIA_ORIGIN } from "../data/site";
+import { CF_ANALYTICS_TOKEN, MEDIA_ORIGIN } from "../data/site";
 import { defaultLang, languages, type Lang } from "../i18n/ui";
 
 interface Props {
@@ -74,5 +74,15 @@ const staging = !!import.meta.env.PUBLIC_STAGING;
   </head>
   <body data-lang={lang} data-languages={Object.keys(languages).join(",")}>
     <slot />
+    {
+      import.meta.env.PROD && !staging && CF_ANALYTICS_TOKEN && (
+        <script
+          is:inline
+          type="module"
+          src="https://static.cloudflareinsights.com/beacon.min.js"
+          data-cf-beacon={JSON.stringify({ token: CF_ANALYTICS_TOKEN })}
+        />
+      )
+    }
   </body>
 </html>

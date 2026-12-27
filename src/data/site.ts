@@ -12,6 +12,7 @@ export const LICENSE_URL = `${REPO_URL}/blob/main/LICENSE`;
 
 export const MEDIA_ORIGIN = "https://static.ankacloud.moelove.info";
 export const MEDIA_BASE = `${MEDIA_ORIGIN}/ankacloud-zo`;
+export const CF_ANALYTICS_TOKEN = "e47b5be9c3fb4f269538c1adcd56cf79";
 
 export type DemoClipId =
   | "overview"

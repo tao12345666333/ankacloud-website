@@ -1,6 +1,6 @@
 ---
 import ProductShot from "./ProductShot.astro";
-import { DOCS, VERSION } from "../data/site";
+import { DOCS, LICENSE_URL, REPO_URL, VERSION } from "../data/site";
 import { t, type Lang } from "../i18n/ui";
 
 interface Props {
@@ -9,6 +9,25 @@ interface Props {
 
 const { lang } = Astro.props;
 const d = t(lang).hero;
+const meta = t(lang).meta;
+const softwareJsonLd = {
+  "@context": "https://schema.org",
+  "@type": "SoftwareApplication",
+  name: "ankacloud",
+  description: meta.description,
+  applicationCategory: "DeveloperApplication",
+  operatingSystem: "Linux, macOS",
+  softwareVersion: VERSION,
+  license: LICENSE_URL,
+  url: Astro.site ? new URL(Astro.url.pathname, Astro.site).href : "https://ankacloud.moelove.info/",
+  codeRepository: REPO_URL,
+  isAccessibleForFree: true,
+  offers: {
+    "@type": "Offer",
+    price: "0",
+    priceCurrency: "USD",
+  },
+};
 ---
 
 <section class="hero">
@@ -67,9 +86,11 @@ const d = t(lang).hero;
         crop="full"
         alt={d.alt}
         caption={d.caption}
+        priority
       />
     </div>
   </div>
+  <script is:inline type="application/ld+json" set:html={JSON.stringify(softwareJsonLd)} />
 </section>
 
 <script>
