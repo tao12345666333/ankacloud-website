@@ -12,7 +12,7 @@ eyebrow: 部署运维
 
 ## 使用 Docker 运行
 
-每次发布都会自动构建多架构（amd64/arm64）镜像并推送到 `ghcr.io/tao12345666333/ankacloud`，标签包括 `1.2.0`、`1.2`、`1` 和 `latest`。一个容器就是完整的控制面，SQLite 数据库和 Agent 的记忆与配置都保存在 `/data` 卷中。
+每次发布都会自动构建多架构（amd64/arm64）镜像并推送到 `ghcr.io/tao12345666333/ankacloud`，标签包括 `1.3.0`、`1.3`、`1` 和 `latest`。一个容器就是完整的控制面，SQLite 数据库和 Agent 的记忆与配置都保存在 `/data` 卷中。
 
 ```bash
 docker run -d --name ankacloud --restart unless-stopped \
@@ -20,7 +20,7 @@ docker run -d --name ankacloud --restart unless-stopped \
   -v ankacloud-data:/data \
   ghcr.io/tao12345666333/ankacloud:1
 
-curl http://127.0.0.1:8000/api/health    # {"ok": true, "version": "1.2.0"}
+curl http://127.0.0.1:8000/api/health    # {"ok": true, "version": "1.3.0"}
 ```
 
 打开 <http://127.0.0.1:8000>，在 Settings 中添加沙箱 Provider 与模型 Provider 即可，无需环境变量文件；环境变量仅作为无人值守安装时的可选兜底。需要文件化配置时，把 `deploy/env.example` 复制为 `deploy/.env` 并填好，再执行 `docker compose -f deploy/docker-compose.yml up -d`。升级只需 `docker compose pull && docker compose up -d`；备份时对 `ankacloud-data` 卷做快照即可。容器以非特权用户运行，在容器内监听 `0.0.0.0:8000`；如需公网访问，在前面加一层 Tailscale Serve、Nginx 或 Caddy。

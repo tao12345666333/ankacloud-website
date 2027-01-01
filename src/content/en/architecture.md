@@ -26,7 +26,7 @@ Telegram (Bot API) ─┘      one FastAPI process               sandbox B (thre
 | Module | Responsibility |
 | --- | --- |
 | `threads/` | Thread registry and state machine: `none → creating → running → paused → killed` |
-| `sandbox/` | The `SandboxProvider` interface and capability catalog: E2B, Luxor, Runta, GMI Cloud, InstaBox, Tensorlake, and local Docker |
+| `sandbox/` | The `SandboxProvider` interface and capability catalog: E2B, Luxor, Runta, GMI Cloud, InstaBox, Tensorlake, Daytona, Sandcovery, and local Docker |
 | `events/` | Persists each turn's NDJSON frames and fans them out to SSE subscribers |
 | `memory/` | A per-thread HTTP memory API for the `HttpMemoryManager` inside each sandbox |
 | `home/` | Anka, the resident agent embedded in the control plane, plus memory consolidation |
