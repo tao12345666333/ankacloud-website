@@ -12,7 +12,7 @@ You need Docker (or Python ≥ 3.11). Managed sandboxes also need a public addre
 
 ## Running with Docker
 
-Every release publishes a multi-arch (amd64/arm64) image to `ghcr.io/tao12345666333/ankacloud`, tagged `1.2.0`, `1.2`, `1`, and `latest`. One container is the whole control plane; the SQLite database and the agent's memory and config live in the `/data` volume.
+Every release publishes a multi-arch (amd64/arm64) image to `ghcr.io/tao12345666333/ankacloud`, tagged `1.3.0`, `1.3`, `1`, and `latest`. One container is the whole control plane; the SQLite database and the agent's memory and config live in the `/data` volume.
 
 ```bash
 docker run -d --name ankacloud --restart unless-stopped \
@@ -20,7 +20,7 @@ docker run -d --name ankacloud --restart unless-stopped \
   -v ankacloud-data:/data \
   ghcr.io/tao12345666333/ankacloud:1
 
-curl http://127.0.0.1:8000/api/health    # {"ok": true, "version": "1.2.0"}
+curl http://127.0.0.1:8000/api/health    # {"ok": true, "version": "1.3.0"}
 ```
 
 Open <http://127.0.0.1:8000> and add a sandbox provider and a model provider in Settings. No environment file is required; environment variables are optional fallbacks for unattended installs. For a file-based configuration, copy `deploy/env.example` to `deploy/.env` and run `docker compose -f deploy/docker-compose.yml up -d`. To upgrade, run `docker compose pull && docker compose up -d`; to back up, snapshot the `ankacloud-data` volume. The container runs as an unprivileged user and listens on `0.0.0.0:8000` inside the container; put Tailscale Serve, Nginx, or Caddy in front of it for public access.

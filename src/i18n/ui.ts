@@ -22,7 +22,7 @@ export const ui = {
       theme: "Toggle light and dark theme",
     },
     hero: {
-      pill: "Local Docker + six cloud sandbox providers",
+      pill: "Local Docker + eight cloud sandbox providers",
       title1: "The agent you carry around,",
       title2Before: "in an ",
       title2Accent: "isolated",
@@ -89,7 +89,7 @@ export const ui = {
         {
           title: "One thread, one cloud sandbox",
           body: "Code, shell, and network stay isolated inside each thread's own cloud sandbox. Idle sandboxes pause automatically, wake on the next message, and rebuild cleanly if lost.",
-          aside: "E2B · Luxor · Runta · +4",
+          aside: "E2B · Luxor · Runta · +6",
         },
         {
           title: "A thin control plane",
@@ -116,7 +116,7 @@ export const ui = {
       planeChip: "one Python process",
       modules: [
         ["threads/", "SQLite registry · state machine"],
-        ["sandbox/", "7 runtimes · cloud + local Docker"],
+        ["sandbox/", "9 runtimes · cloud + local Docker"],
         ["events/", "NDJSON → SSE fan-out"],
         ["memory/", "HTTP memory API"],
         ["home agent", "Anka · no sandbox"],
@@ -131,7 +131,7 @@ export const ui = {
       props: [
         ["Isolated", "Each thread's filesystem, shell, and network live in its own sandbox, completely cut off from the rest."],
         ["Recoverable", "If a sandbox pauses, expires, or disappears, the control plane still holds the full history and event stream to rebuild it."],
-        ["Swappable", "Choose ", " or Luxor, Runta, GMI Cloud, InstaBox, Tensorlake, and local Docker — configurable per project."],
+        ["Swappable", "Choose ", " or Luxor, Runta, GMI Cloud, InstaBox, Tensorlake, Daytona, Sandcovery, and local Docker — configurable per project."],
         ["Self-hostable", "One FastAPI process and one SQLite file run on any small VPS. Read the ", "architecture doc", "."],
       ],
     },
@@ -266,7 +266,7 @@ export const ui = {
         },
         {
           title: "Sandbox runtimes",
-          body: "E2B, Luxor, Runta, GMI Cloud, InstaBox, Tensorlake, and local Docker sit behind one SandboxProvider interface, with a capability catalog that builds each runtime's settings form automatically.",
+          body: "E2B, Luxor, Runta, GMI Cloud, InstaBox, Tensorlake, Daytona, Sandcovery, and local Docker sit behind one SandboxProvider interface, with a capability catalog that builds each runtime's settings form automatically.",
           shot: "sandbox",
           clip: "sandbox-runtimes",
           clipLabel: "Watch 0:27 runtimes demo",
@@ -370,7 +370,7 @@ export const ui = {
       theme: "切换深浅色主题",
     },
     hero: {
-      pill: "本地 Docker + 六种云端沙箱 Provider",
+      pill: "本地 Docker + 八种云端沙箱 Provider",
       title1: "真正记得你的个人 Agent，",
       title2Before: "在",
       title2Accent: "完全隔离",
@@ -437,7 +437,7 @@ export const ui = {
         {
           title: "一会话，一沙箱",
           body: "写代码、跑命令、访问网络全部隔离在专属云沙箱中。闲置时自动休眠省成本，来消息秒级唤醒，沙箱意外丢失也能无损重建。",
-          aside: "E2B · Luxor · Runta · +4",
+          aside: "E2B · Luxor · Runta · +6",
         },
         {
           title: "控制面轻装上阵",
@@ -464,7 +464,7 @@ export const ui = {
       planeChip: "单 Python 进程",
       modules: [
         ["threads/", "SQLite 存储 · 状态机"],
-        ["sandbox/", "7 种运行时 · 云端 + 本地 Docker"],
+        ["sandbox/", "9 种运行时 · 云端 + 本地 Docker"],
         ["events/", "NDJSON → SSE 分发"],
         ["memory/", "HTTP 记忆 API"],
         ["home agent", "Anka · 无需沙箱"],
@@ -479,7 +479,7 @@ export const ui = {
       props: [
         ["彻底隔离", "每个会话的文件系统、终端与网络环境完全隔离在独立沙箱中，互不干扰。"],
         ["无损恢复", "即便沙箱休眠、超时甚至销毁，控制面仍保留完整的对话记录与事件流，随时重建。"],
-        ["灵活切换", "除 ", " 外，还支持 Luxor、Runta、GMI Cloud、InstaBox、Tensorlake 与本地 Docker，可按项目选择。"],
+        ["灵活切换", "除 ", " 外，还支持 Luxor、Runta、GMI Cloud、InstaBox、Tensorlake、Daytona、Sandcovery 与本地 Docker，可按项目选择。"],
         ["极简部署", "一个 FastAPI 进程加一个 SQLite 文件，任意小型主机即可稳定运行；详见", "架构文档", "。"],
       ],
     },
@@ -614,7 +614,7 @@ export const ui = {
         },
         {
           title: "多沙箱运行时",
-          body: "E2B、Luxor、Runta、GMI Cloud、InstaBox、Tensorlake 与本地 Docker 统一收敛在 SandboxProvider 接口之下，并由能力目录自动生成各运行时的配置表单。",
+          body: "E2B、Luxor、Runta、GMI Cloud、InstaBox、Tensorlake、Daytona、Sandcovery 与本地 Docker 统一收敛在 SandboxProvider 接口之下，并由能力目录自动生成各运行时的配置表单。",
           shot: "sandbox",
           clip: "sandbox-runtimes",
           clipLabel: "观看 0:27 沙箱运行时演示",

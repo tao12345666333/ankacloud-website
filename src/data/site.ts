@@ -3,7 +3,9 @@
 
 export const REPO_URL = "https://github.com/tao12345666333/ankacloud";
 export const REPO = "tao12345666333/ankacloud";
-export const VERSION = "1.2.0";
+export const VERSION = "1.3.0";
+/** The recorded demo clips were captured on this release, not the current one. */
+export const DEMO_VERSION = "1.2.0";
 export const IMAGE = "ghcr.io/tao12345666333/ankacloud";
 export const ANKALOOP_URL = "https://github.com/tao12345666333/ankaloop";
 export const E2B_URL = "https://e2b.dev";

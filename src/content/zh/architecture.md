@@ -26,7 +26,7 @@ Telegram (Bot API) ─┘      单进程 FastAPI            sandbox B (thread B)
 | 模块 | 职责 |
 | --- | --- |
 | `threads/` | 会话存储与状态机：`none → creating → running → paused → killed` |
-| `sandbox/` | `SandboxProvider` 统一接口与能力目录：E2B、Luxor、Runta、GMI Cloud、InstaBox、Tensorlake 与本地 Docker |
+| `sandbox/` | `SandboxProvider` 统一接口与能力目录：E2B、Luxor、Runta、GMI Cloud、InstaBox、Tensorlake、Daytona、Sandcovery 与本地 Docker |
 | `events/` | 持久化每轮对话的 NDJSON 事件帧，并实时分发给 SSE 订阅者 |
 | `memory/` | 按会话隔离的 HTTP 记忆 API，供沙箱内的 `HttpMemoryManager` 调用 |
 | `home/` | 内嵌在控制面里的常驻管家 Anka，以及记忆整理机制 |

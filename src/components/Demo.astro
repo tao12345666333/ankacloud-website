@@ -2,7 +2,7 @@
 // Interactive product demo player backed by Cloudflare R2: one shared <video>
 // element with bilingual WebVTT captions for the 1:16 overview and instant
 // switching across the five focused feature clips.
-import { DEMO_CLIPS, VERSION, type DemoClipId } from "../data/site";
+import { DEMO_CLIPS, DEMO_VERSION, type DemoClipId } from "../data/site";
 import { t, type Lang } from "../i18n/ui";
 
 interface Props {
@@ -16,9 +16,9 @@ const enVtt = `${base}captions/ankacloud-overview-en.vtt`;
 const zhVtt = `${base}captions/ankacloud-overview-zh.vtt`;
 const initial = DEMO_CLIPS[0];
 const initialCopy = d.clips[initial.id];
-const lede = d.lede.replace("{version}", VERSION);
-const recordedNote = d.recordedNote.replace("{version}", VERSION);
-const burnedNote = d.burnedNote.replace("{version}", VERSION);
+const lede = d.lede.replace("{version}", DEMO_VERSION);
+const recordedNote = d.recordedNote.replace("{version}", DEMO_VERSION);
+const burnedNote = d.burnedNote.replace("{version}", DEMO_VERSION);
 
 const videoJsonLd = {
   "@context": "https://schema.org",
